@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="wonder">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#04050a" />
+<title>ECHO — a message, held in time</title>
+<meta name="description" content="ECHO is a time capsule for your future self. Write a note, seal it in light, and let it wait." />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/tokens.css?v=1" />
+<link rel="stylesheet" href="assets/css/base.css?v=1" />
+<link rel="stylesheet" href="assets/css/atmosphere.css?v=1" />
+<link rel="stylesheet" href="assets/css/capsule.css?v=1" />
+<link rel="stylesheet" href="assets/css/screens.css?v=1" />
+<link rel="stylesheet" href="assets/css/motion.css?v=1" />
+</head>
+<body>
+
+<!-- ══════════════════ icon sprite ══════════════════ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-vault" viewBox="0 0 24 24"><path d="M5 8.5 12 4l7 4.5v7L12 20l-7-4.5z"/><path d="M12 4v16M5 8.5l7 4 7-4"/></symbol>
+    <symbol id="i-stars" viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 15.5 19 17l1.5.5L19 18l-.5 1.5L18 18l-1.5-.5L18 17z"/><path d="M5.5 14.5 6 16l1.5.5L6 17l-.5 1.5L5 17l-1.5-.5L5 16z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 4.5-4.5a2 2 0 0 1 2.8 0L16 17M14 15l1.7-1.7a2 2 0 0 1 2.8 0L20 15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M6.5 7l.8 12.1A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V5m0 0 4 4m-4-4L8 9M5 19h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 7.7-1.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18.5" r="1.4"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M4 20c6-1 9.5-4 11.5-8.5C17 8 18.5 5.5 20 4c-.5 4.5-1 7.5-2.5 10S13 18.5 9 19"/><path d="M4 20 9.5 14.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════════ atmosphere ══════════════════ -->
+<div class="atmos" aria-hidden="true">
+  <canvas id="aurora" class="atmos__aurora"></canvas>
+  <canvas id="motes" class="atmos__motes"></canvas>
+  <div class="atmos__vignette"></div>
+  <div class="atmos__grain"></div>
+  <div class="atmos__scanline"></div>
+</div>
+
+<a class="skiplink" href="#main">Skip to content</a>
+
+<!-- ══════════════════ chrome ══════════════════ -->
+<header class="topbar" role="banner">
+  <button class="brand" type="button" data-nav="landing" aria-label="ECHO — home">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="4.2" class="bm-core"/><circle cx="16" cy="16" r="9" class="bm-r1"/><circle cx="16" cy="16" r="14" class="bm-r2"/></svg>
+    </span>
+    <span class="brand__word">ECHO</span>
+  </button>
+
+  <nav class="nav" aria-label="Primary">
+    <button class="nav__item" type="button" data-nav="landing"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></button>
+    <button class="nav__item" type="button" data-nav="compose"><svg aria-hidden="true"><use href="#i-quill"/></svg><span>Compose</span></button>
+    <button class="nav__item" type="button" data-nav="vault"><svg aria-hidden="true"><use href="#i-vault"/></svg><span>Vault</span><b class="nav__badge" data-vault-count hidden>0</b></button>
+    <button class="nav__item" type="button" data-nav="sky"><svg aria-hidden="true"><use href="#i-stars"/></svg><span>Constellation</span></button>
+    <span class="nav__pill" aria-hidden="true"></span>
+  </nav>
+
+  <div class="topbar__end">
+    <div class="menu">
+      <button class="iconbtn" type="button" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More options"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+      <div class="menu__panel" id="menuPanel" role="menu" hidden>
+        <button role="menuitem" type="button" data-action="export"><svg aria-hidden="true"><use href="#i-download"/></svg>Export vault</button>
+        <button role="menuitem" type="button" data-action="import"><svg aria-hidden="true"><use href="#i-upload"/></svg>Import vault</button>
+        <hr />
+        <button role="menuitem" type="button" data-action="motion" aria-pressed="false"><svg aria-hidden="true"><use href="#i-stars"/></svg><span data-motion-label>Reduce motion</span></button>
+        <button role="menuitem" type="button" data-action="shortcuts"><svg aria-hidden="true"><use href="#i-check"/></svg>Keyboard shortcuts</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ══════════════════ 1 · LANDING ══════════════════ -->
+<section class="view view--landing" data-screen="landing" aria-labelledby="landing-h">
+  <div class="landing__grid">
+    <div class="landing__copy">
+      <p class="eyebrow reveal" style="--d:0ms"><span class="eyebrow__dot"></span>Time capsules, sealed in light</p>
+      <h1 class="display" id="landing-h">
+        <span class="reveal" style="--d:80ms">Write to the</span>
+        <span class="reveal" style="--d:180ms">person you</span>
+        <span class="reveal display__accent" style="--d:280ms">become.</span>
+      </h1>
+      <p class="lede reveal" style="--d:400ms">
+        ECHO holds a message until the day you choose. Seal it now — a thought, a promise, a photograph —
+        and let it travel forward without you.
+      </p>
+      <div class="landing__cta reveal" style="--d:520ms">
+        <button class="btn btn--primary btn--lg" type="button" data-nav="compose">
+          <svg aria-hidden="true"><use href="#i-quill"/></svg>Begin a capsule
+        </button>
+        <button class="btn btn--ghost btn--lg" type="button" data-nav="vault">
+          Enter the vault <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <dl class="stats reveal" style="--d:640ms" aria-label="Vault summary">
+        <div class="stats__item"><dt>Sealed</dt><dd data-stat="total">0</dd></div>
+        <div class="stats__sep" aria-hidden="true"></div>
+        <div class="stats__item"><dt>Waiting</dt><dd data-stat="locked">0</dd></div>
+        <div class="stats__sep" aria-hidden="true"></div>
+        <div class="stats__item"><dt>Next opens</dt><dd data-stat="next" class="stats__next">—</dd></div>
+      </dl>
+    </div>
+
+    <div class="landing__object" aria-hidden="true">
+      <div class="monolith">
+        <div class="monolith__halo"></div>
+        <div class="monolith__orbit monolith__orbit--a"></div>
+        <div class="monolith__orbit monolith__orbit--b"></div>
+        <div class="monolith__stage">
+          <div class="monolith__body">
+            <span class="monolith__gloss"></span>
+            <span class="monolith__seam"></span>
+            <span class="monolith__ring monolith__ring--t"></span>
+            <span class="monolith__ring monolith__ring--b"></span>
+            <span class="monolith__core"></span>
+            <svg class="monolith__glyph" viewBox="0 0 60 60"><g class="mg"><path d="M30 12v10M30 38v10M18 30h10M32 30h10"/><circle cx="30" cy="30" r="6.5"/><circle cx="30" cy="30" r="13.5" class="mg-faint"/></g></svg>
+          </div>
+        </div>
+        <div class="monolith__floor"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="landing__hint" aria-hidden="true">
+    <kbd>N</kbd> new · <kbd>V</kbd> vault · <kbd>S</kbd> sky
+  </div>
+</section>
+
+<!-- ══════════════════ 2 · COMPOSER ══════════════════ -->
+<section class="view view--compose" data-screen="compose" aria-labelledby="compose-h" hidden>
+  <header class="viewhead">
+    <p class="eyebrow"><span class="eyebrow__dot"></span>Step into the future</p>
+    <h2 class="viewhead__title" id="compose-h">Compose a capsule</h2>
+    <p class="viewhead__sub">Everything you write stays on this device. Nothing is sent anywhere.</p>
+  </header>
+
+  <form class="composer" id="composeForm" novalidate>
+    <div class="composer__paper panel">
+      <div class="paper__top">
+        <label class="field field--bare">
+          <span class="sr-only">Capsule title</span>
+          <input class="paper__title" type="text" name="title" maxlength="64" placeholder="Name this capsule…" autocomplete="off" spellcheck="false" />
+        </label>
+        <span class="paper__date" data-today></span>
+      </div>
+      <div class="paper__rule" aria-hidden="true"></div>
+      <label class="field field--bare paper__wrap">
+        <span class="sr-only">Message to your future self</span>
+        <textarea class="paper__body" id="bodyInput" name="body" rows="10" maxlength="5000"
+          placeholder="Dear future me,&#10;&#10;Right now I am…" aria-describedby="bodyHelp"></textarea>
+      </label>
+      <div class="paper__foot">
+        <p class="hint" id="bodyHelp">Write freely — this is only for you.</p>
+        <p class="counter"><span data-count-chars>0</span><span class="counter__max">/5000</span></p>
+      </div>
+      <p class="err" id="bodyErr" role="alert" hidden></p>
+    </div>
+
+    <aside class="composer__rail">
+
+      <div class="panel rail__block">
+        <h3 class="rail__h">Mood</h3>
+        <p class="rail__note" data-mood-note>A quiet sense of the unknown ahead.</p>
+        <div class="moods" role="radiogroup" aria-label="Capsule mood" id="moodGroup"></div>
+      </div>
+
+      <div class="panel rail__block">
+        <h3 class="rail__h">Opens on</h3>
+        <div class="chips" role="group" aria-label="Quick durations" id="chipGroup"></div>
+        <label class="field">
+          <span class="field__label">Or choose a date</span>
+          <input class="input" type="date" name="date" id="dateInput" />
+        </label>
+        <p class="rail__when" data-when aria-live="polite">Select when this capsule should open.</p>
+        <p class="err" id="dateErr" role="alert" hidden></p>
+      </div>
+
+      <div class="panel rail__block">
+        <h3 class="rail__h">Attachment <span class="rail__opt">optional</span></h3>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Attach an image — click, or drop a file here">
+          <input type="file" id="fileInput" accept="image/*" class="sr-only" tabindex="-1" />
+          <div class="drop__empty">
+            <svg aria-hidden="true"><use href="#i-image"/></svg>
+            <p><b>Attach an image</b><span>PNG, JPG or WebP · resized on device</span></p>
+          </div>
+          <div class="drop__preview" hidden>
+            <img alt="Attached image preview" data-preview />
+            <button class="drop__remove iconbtn iconbtn--sm" type="button" data-remove-image aria-label="Remove image"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            <span class="drop__size" data-image-size></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="sealbtn" type="submit" id="sealBtn">
+        <span class="sealbtn__glow" aria-hidden="true"></span>
+        <span class="sealbtn__label"><svg aria-hidden="true"><use href="#i-lock"/></svg>Seal the capsule</span>
+        <span class="sealbtn__sub" data-seal-sub>Choose a date to continue</span>
+      </button>
+    </aside>
+  </form>
+</section>
+
+<!-- ══════════════════ 3 · VAULT ══════════════════ -->
+<section class="view view--vault" data-screen="vault" aria-labelledby="vault-h" hidden>
+  <header class="viewhead viewhead--row">
+    <div>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Held in stasis</p>
+      <h2 class="viewhead__title" id="vault-h">The vault</h2>
+      <p class="viewhead__sub" data-vault-sub>Sorted by the moment each capsule opens.</p>
+    </div>
+    <div class="viewhead__tools">
+      <div class="segmented" role="group" aria-label="Filter capsules">
+        <button type="button" class="segmented__btn is-on" data-filter="all">All</button>
+        <button type="button" class="segmented__btn" data-filter="locked">Waiting</button>
+        <button type="button" class="segmented__btn" data-filter="unlocked">Unlocked</button>
+        <span class="segmented__thumb" aria-hidden="true"></span>
+      </div>
+      <button class="btn btn--primary" type="button" data-nav="compose"><svg aria-hidden="true"><use href="#i-plus"/></svg>New</button>
+    </div>
+  </header>
+
+  <div class="vault" id="vaultGrid"></div>
+
+  <div class="empty" id="vaultEmpty" hidden>
+    <svg class="empty__art" viewBox="0 0 240 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--m1)" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="var(--m2)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="120" cy="168" rx="62" ry="9" fill="url(#eg)" opacity=".35"/>
+      <rect x="88" y="42" width="64" height="116" rx="32" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="5 7"/>
+      <path d="M120 74v52" stroke="url(#eg)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <circle cx="120" cy="100" r="21" fill="none" stroke="currentColor" stroke-opacity=".16"/>
+      <g opacity=".5"><circle cx="52" cy="56" r="1.6" fill="currentColor"/><circle cx="196" cy="88" r="1.2" fill="currentColor"/><circle cx="70" cy="132" r="1" fill="currentColor"/><circle cx="184" cy="38" r="1" fill="currentColor"/></g>
+    </svg>
+    <h3>Nothing is waiting yet</h3>
+    <p>The vault is quiet. Seal your first capsule and it will rest here until its day arrives.</p>
+    <button class="btn btn--primary btn--lg" type="button" data-nav="compose"><svg aria-hidden="true"><use href="#i-quill"/></svg>Write the first one</button>
+  </div>
+
+  <div class="empty empty--sm" id="vaultFilterEmpty" hidden>
+    <h3 data-filter-empty-title>Nothing here</h3>
+    <p data-filter-empty-sub>Try a different filter.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ 4 · CONSTELLATION ══════════════════ -->
+<section class="view view--sky" data-screen="sky" aria-labelledby="sky-h" hidden>
+  <header class="viewhead">
+    <p class="eyebrow"><span class="eyebrow__dot"></span>Memory constellation</p>
+    <h2 class="viewhead__title" id="sky-h">Your sky</h2>
+    <p class="viewhead__sub">Each capsule is a star. It brightens as its day draws near, and flares once open.</p>
+  </header>
+
+  <div class="sky panel" id="skyPanel">
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <div class="sky__tip" id="skyTip" hidden aria-hidden="true"></div>
+    <ul class="sky__list sr-only" id="skyList" aria-label="Capsules as stars"></ul>
+    <div class="sky__legend" aria-hidden="true">
+      <span><i class="dot dot--dim"></i>Waiting</span>
+      <span><i class="dot dot--near"></i>Close</span>
+      <span><i class="dot dot--open"></i>Open</span>
+    </div>
+    <div class="empty empty--sky" id="skyEmpty" hidden>
+      <svg class="empty__art empty__art--sky" viewBox="0 0 220 120" aria-hidden="true">
+        <g stroke="currentColor" stroke-opacity=".2" fill="none" stroke-linecap="round">
+          <path d="M28 84 74 52 118 70 166 34 196 58" stroke-dasharray="3 6"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="28" cy="84" r="2" opacity=".35"/>
+          <circle cx="74" cy="52" r="2.6" opacity=".5"/>
+          <circle cx="118" cy="70" r="2" opacity=".3"/>
+          <circle cx="166" cy="34" r="3" opacity=".6"/>
+          <circle cx="196" cy="58" r="2" opacity=".28"/>
+          <circle cx="52" cy="24" r="1" opacity=".22"/>
+          <circle cx="140" cy="102" r="1" opacity=".22"/>
+          <circle cx="96" cy="106" r="1.2" opacity=".18"/>
+        </g>
+      </svg>
+      <h3>The sky is empty</h3>
+      <p>Stars appear as you seal capsules.</p>
+      <button class="btn btn--ghost" type="button" data-nav="compose">Seal one</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════ mobile dock ══════════════════ -->
+<nav class="dock" aria-label="Primary">
+  <button class="dock__item" type="button" data-nav="landing"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></button>
+  <button class="dock__item" type="button" data-nav="vault"><svg aria-hidden="true"><use href="#i-vault"/></svg><span>Vault</span></button>
+  <button class="dock__item dock__item--fab" type="button" data-nav="compose" aria-label="Compose a capsule"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <button class="dock__item" type="button" data-nav="sky"><svg aria-hidden="true"><use href="#i-stars"/></svg><span>Sky</span></button>
+  <button class="dock__item" type="button" data-action="menu-mobile" aria-label="More options"><svg aria-hidden="true"><use href="#i-more"/></svg><span>More</span></button>
+</nav>
+
+<!-- ══════════════════ seal stage ══════════════════ -->
+<div class="stage" id="sealStage" hidden aria-hidden="true">
+  <div class="stage__scrim"></div>
+  <div class="stage__inner">
+    <div class="lines" id="sealLines"></div>
+    <div class="forge" id="forge">
+      <span class="forge__filament"></span>
+      <span class="forge__shell"></span>
+      <span class="forge__sweep"></span>
+      <span class="forge__ring forge__ring--t"></span>
+      <span class="forge__ring forge__ring--b"></span>
+      <span class="forge__shock"></span>
+      <span class="forge__shock forge__shock--2"></span>
+      <svg class="forge__sigil" viewBox="0 0 60 60" id="forgeSigil"></svg>
+      <div class="forge__burst" id="forgeBurst"></div>
+    </div>
+    <p class="stage__caption" id="sealCaption">Gathering your words…</p>
+  </div>
+  <button class="stage__skip btn btn--ghost btn--sm" type="button" id="sealSkip">Skip</button>
+</div>
+
+<!-- ══════════════════ open modal ══════════════════ -->
+<div class="modal" id="openModal" hidden>
+  <div class="modal__scrim" data-close-modal></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="openTitle" id="openPanel">
+    <button class="modal__close iconbtn" type="button" data-close-modal aria-label="Close capsule"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+
+    <div class="reveal-seq" id="revealSeq">
+      <div class="reveal-seq__capsule" id="revealCapsule">
+        <span class="rc__glow"></span>
+        <span class="rc__half rc__half--l"></span>
+        <span class="rc__half rc__half--r"></span>
+        <span class="rc__ring rc__ring--t"></span>
+        <span class="rc__ring rc__ring--b"></span>
+        <span class="rc__seam"></span>
+        <span class="rc__flash"></span>
+        <svg class="rc__sigil" viewBox="0 0 60 60" id="revealSigil"></svg>
+      </div>
+    </div>
+
+    <article class="letter" id="letter" hidden>
+      <header class="letter__head">
+        <p class="letter__kicker"><span class="letter__moodchip" data-open-mood></span><span data-open-sealed></span></p>
+        <h2 class="letter__title" id="openTitle">Capsule</h2>
+        <p class="letter__waited" data-open-waited></p>
+      </header>
+      <div class="letter__rule" aria-hidden="true"></div>
+      <div class="letter__body" id="letterBody">
+        <!-- the typed copy is decorative; assistive tech reads the full text below -->
+        <span class="tw" data-tw aria-hidden="true"></span><span class="tw__caret" aria-hidden="true"></span>
+        <span class="sr-only" data-tw-full></span>
+      </div>
+      <figure class="letter__figure" hidden id="letterFigure">
+        <img alt="" data-open-image />
+      </figure>
+      <footer class="letter__foot">
+        <button class="btn btn--ghost" type="button" data-close-modal><svg aria-hidden="true"><use href="#i-lock"/></svg>Close</button>
+        <button class="btn btn--danger" type="button" data-action="release"><svg aria-hidden="true"><use href="#i-trash"/></svg>Release capsule</button>
+      </footer>
+    </article>
+  </div>
+</div>
+
+<!-- ══════════════════ confirm dialog ══════════════════ -->
+<div class="modal modal--sm" id="confirmModal" hidden>
+  <div class="modal__scrim" data-close-confirm></div>
+  <div class="modal__panel modal__panel--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+    <h2 class="confirm__title" id="confirmTitle">Release this capsule?</h2>
+    <p class="confirm__body" id="confirmBody">It will dissolve completely. This cannot be undone.</p>
+    <div class="confirm__actions">
+      <button class="btn btn--ghost" type="button" data-close-confirm>Keep it</button>
+      <button class="btn btn--danger" type="button" id="confirmYes">Release</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ shortcuts ══════════════════ -->
+<div class="modal modal--sm" id="keysModal" hidden>
+  <div class="modal__scrim" data-close-keys></div>
+  <div class="modal__panel modal__panel--sm" role="dialog" aria-modal="true" aria-labelledby="keysTitle">
+    <button class="modal__close iconbtn" type="button" data-close-keys aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="confirm__title" id="keysTitle">Keyboard</h2>
+    <ul class="keys">
+      <li><kbd>N</kbd><span>New capsule</span></li>
+      <li><kbd>V</kbd><span>Vault</span></li>
+      <li><kbd>S</kbd><span>Constellation</span></li>
+      <li><kbd>H</kbd><span>Home</span></li>
+      <li><kbd>Esc</kbd><span>Close any overlay</span></li>
+      <li><kbd>⌘</kbd><kbd>Enter</kbd><span>Seal, while composing</span></li>
+      <li><kbd>←</kbd><kbd>→</kbd><span>Move between stars</span></li>
+    </ul>
+  </div>
+</div>
+
+<input type="file" id="importInput" accept="application/json,.json" class="sr-only" tabindex="-1" aria-hidden="true" />
+<div class="toasts" id="toasts"></div>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+<template id="tpl-capsule">
+  <article class="capsule" tabindex="0" role="button">
+    <div class="capsule__stage">
+      <span class="capsule__glow"></span>
+      <div class="capsule__body">
+        <span class="capsule__gloss"></span>
+        <span class="capsule__seam"></span>
+        <span class="capsule__ring capsule__ring--t"></span>
+        <span class="capsule__ring capsule__ring--b"></span>
+        <span class="capsule__core"></span>
+        <svg class="capsule__sigil" viewBox="0 0 60 60" aria-hidden="true"></svg>
+        <span class="capsule__badge"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+      </div>
+      <span class="capsule__floor"></span>
+    </div>
+    <div class="capsule__meta">
+      <p class="capsule__mood"><i></i><span></span></p>
+      <h3 class="capsule__title"></h3>
+      <p class="capsule__count" data-count></p>
+      <div class="capsule__track" aria-hidden="true"><span class="capsule__fill"></span></div>
+      <p class="capsule__date"></p>
+    </div>
+  </article>
+</template>
+
+<script src="assets/js/util.js?v=1"></script>
+<script src="assets/js/store.js?v=1"></script>
+<script src="assets/js/sigil.js?v=1"></script>
+<script src="assets/js/atmosphere.js?v=1"></script>
+<script src="assets/js/constellation.js?v=1"></script>
+<script src="assets/js/composer.js?v=1"></script>
+<script src="assets/js/vault.js?v=1"></script>
+<script src="assets/js/seal.js?v=1"></script>
+<script src="assets/js/reveal.js?v=2"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
