@@ -1,0 +1,75 @@
+/* ══════════════════════════════════════════════════════════════
+   ECHO · motion policy
+   `data-motion="calm"` is set on <html> when the OS asks for
+   reduced motion, or when the user toggles it from the menu.
+   Everything decorative stops; everything meaningful stays.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Before app JS runs there is no data-motion attribute yet, so honour the OS
+   directly — otherwise the first paint animates for someone who asked it not to. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) *,
+  html:not([data-motion]) *::before,
+  html:not([data-motion]) *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* the actual switch — JS always mirrors state onto the attribute */
+html[data-motion="calm"] *,
+html[data-motion="calm"] *::before,
+html[data-motion="calm"] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* keep the pieces that carry meaning, just make them instant + static */
+html[data-motion="calm"] .atmos__grain,
+html[data-motion="calm"] .atmos__scanline { display: none; }
+
+html[data-motion="calm"] .monolith__stage { transform: rotateY(-8deg); }
+html[data-motion="calm"] .monolith__gloss { opacity: 0; }
+html[data-motion="calm"] .monolith__orbit--a { transform: rotateX(74deg); }
+html[data-motion="calm"] .monolith__orbit--b { transform: rotateX(68deg) rotateY(16deg); }
+
+html[data-motion="calm"] .capsule { animation: none; }
+html[data-motion="calm"] .capsule:hover { transform: none; }
+html[data-motion="calm"] .capsule__stage { transform: none !important; }
+html[data-motion="calm"] .capsule[data-state="ready"] .capsule__stage::before { display: none; }
+
+html[data-motion="calm"] .sealbtn__glow { display: none; }
+html[data-motion="calm"] .view { animation: none; }
+html[data-motion="calm"] .reveal { animation: none; opacity: 1; transform: none; filter: none; }
+html[data-motion="calm"] .letter { animation: none; }
+html[data-motion="calm"] .letter__figure img { animation: none; }
+html[data-motion="calm"] .tw__caret { animation: none; opacity: 1; }
+html[data-motion="calm"] .modal__panel { animation: none; }
+html[data-motion="calm"] .toast { animation: none; }
+html[data-motion="calm"] .empty__art { animation: none; }
+
+/* in calm mode the seal stage collapses to a single dissolve */
+html[data-motion="calm"] .lines,
+html[data-motion="calm"] .forge__burst,
+html[data-motion="calm"] .forge__shock,
+html[data-motion="calm"] .forge__sweep { display: none; }
+html[data-motion="calm"] .forge { opacity: 1 !important; transition: opacity 240ms linear; }
+html[data-motion="calm"] .forge__shell { opacity: 1 !important; scale: 1 1 !important; }
+html[data-motion="calm"] .forge__filament { opacity: 1 !important; height: 168px; }
+html[data-motion="calm"] .forge__ring { opacity: 1 !important; }
+html[data-motion="calm"] .forge__ring--t { transform: translateY(-58px); }
+html[data-motion="calm"] .forge__ring--b { transform: translateY(58px); }
+html[data-motion="calm"] .forge__sigil { opacity: .85 !important; }
+html[data-motion="calm"] .forge.s-depart { opacity: 0; }
+
+html[data-motion="calm"] .reveal-seq { display: none; }
+
+/* focus rings must never be suppressed */
+html[data-motion="calm"] :focus-visible { transition: none !important; }

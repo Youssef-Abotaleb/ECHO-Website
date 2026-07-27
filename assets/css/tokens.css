@@ -1,0 +1,108 @@
+/* ══════════════════════════════════════════════════════════════
+   ECHO · design tokens
+   One source of truth for colour, type, rhythm, depth and motion.
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---------- surface ---------- */
+  --void:        #04050a;
+  --ink-900:     #070912;
+  --ink-800:     #0b0e1a;
+  --ink-700:     #10142400;
+  --sheet:       rgba(255, 255, 255, 0.045);
+  --sheet-2:     rgba(255, 255, 255, 0.075);
+  --sheet-3:     rgba(255, 255, 255, 0.11);
+  --line:        rgba(255, 255, 255, 0.085);
+  --line-2:      rgba(255, 255, 255, 0.16);
+  --line-3:      rgba(255, 255, 255, 0.28);
+
+  /* ---------- ink ---------- */
+  --t1: #f2f4fb;
+  --t2: rgba(242, 244, 251, 0.74);
+  --t3: rgba(242, 244, 251, 0.50);
+  --t4: rgba(242, 244, 251, 0.32);
+  --t5: rgba(242, 244, 251, 0.18);
+
+  /* ---------- semantic ---------- */
+  --danger:   #ff6b81;
+  --danger-2: rgba(255, 107, 129, 0.14);
+  --good:     #5ff0c0;
+
+  /* ---------- mood (overridden per [data-mood]) ---------- */
+  --m1: #a78bfa;
+  --m2: #22d3ee;
+  --m3: #f0abfc;
+
+  /* ---------- radii ---------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-2xl: 44px;
+  --r-pill: 999px;
+
+  /* ---------- rhythm ---------- */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --maxw: 1320px;
+
+  /* ---------- type ---------- */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --font-ui: "Inter", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "SF Mono", ui-monospace, "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  --fs-display: clamp(2.65rem, 1.4rem + 5.4vw, 6.1rem);
+  --fs-h2:      clamp(1.75rem, 1.15rem + 2.4vw, 3rem);
+  --fs-h3:      clamp(1.05rem, 0.95rem + 0.5vw, 1.28rem);
+  --fs-lede:    clamp(1rem, 0.94rem + 0.42vw, 1.17rem);
+  --fs-body:    0.975rem;
+  --fs-sm:      0.86rem;
+  --fs-xs:      0.775rem;
+  --fs-2xs:     0.695rem;
+
+  --lh-tight: 1.02;
+  --lh-snug:  1.28;
+  --lh-body:  1.62;
+  --tr-wide:  0.18em;
+  --tr-mid:   0.08em;
+
+  /* ---------- depth ---------- */
+  --blur-panel: 26px;
+  --shadow-1: 0 1px 0 rgba(255,255,255,.05) inset, 0 8px 24px -12px rgba(0,0,0,.8);
+  --shadow-2: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px -28px rgba(0,0,0,.9);
+  --shadow-3: 0 1px 0 rgba(255,255,255,.08) inset, 0 48px 120px -40px rgba(0,0,0,.95);
+
+  /* ---------- motion ---------- */
+  --e-out:    cubic-bezier(.22, 1, .36, 1);
+  --e-in-out: cubic-bezier(.65, 0, .35, 1);
+  --e-spring: cubic-bezier(.34, 1.4, .5, 1);
+  --e-soft:   cubic-bezier(.4, .14, .3, 1);
+  --d-fast: 160ms;
+  --d-mid:  320ms;
+  --d-slow: 620ms;
+
+  /* ---------- layers ---------- */
+  --z-atmos: 0;
+  --z-content: 10;
+  --z-chrome: 60;
+  --z-dock: 65;
+  --z-menu: 70;
+  --z-modal: 80;
+  --z-stage: 90;
+  --z-toast: 95;
+}
+
+/* ══════════════ moods ══════════════
+   m1 primary light · m2 counter light · m3 accent bloom       */
+
+[data-mood="hope"]    { --m1: #6ff2d6; --m2: #4b8cff; --m3: #a8fff0; }
+[data-mood="longing"] { --m1: #ff8fb4; --m2: #b45cf5; --m3: #ffc9dd; }
+[data-mood="resolve"] { --m1: #ffc36b; --m2: #ff6a45; --m3: #ffe3b0; }
+[data-mood="wonder"]  { --m1: #a78bfa; --m2: #22d3ee; --m3: #f0abfc; }
+[data-mood="peace"]   { --m1: #bdf0d8; --m2: #8ea9ff; --m3: #e6fff5; }
+
+/* mood transitions are slow and filmic */
+html { transition: none; }
+:root { --mood-fade: 900ms; }

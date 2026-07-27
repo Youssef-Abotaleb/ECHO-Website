@@ -1,0 +1,537 @@
+/* ══════════════════════════════════════════════════════════════
+   ECHO · capsule objects
+   Every capsule — hero, card, forge, reveal — is the same physical
+   language: a glass slab, a light seam, two locking rings, a sigil.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ─────────────── shared ring treatment ───────────────
+   A locking band. Masked at both ends so it reads as machined
+   metal wrapping the glass rather than a bar laid across it.   */
+
+.monolith__ring, .capsule__ring, .forge__ring, .rc__ring {
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,.46) 0%,
+      rgba(255,255,255,.13) 34%,
+      rgba(255,255,255,.02) 52%,
+      rgba(255,255,255,.10) 74%,
+      rgba(255,255,255,.26) 100%);
+  box-shadow:
+    inset 0 .5px 0 rgba(255,255,255,.7),
+    inset 0 -.5px 0 rgba(0,0,0,.55),
+    0 4px 12px -6px rgba(0,0,0,.95),
+    0 0 18px -6px color-mix(in oklab, var(--m1) 80%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
+/* ══════════════════ 1 · HERO MONOLITH ══════════════════ */
+
+.monolith {
+  position: relative;
+  width: min(380px, 74vw);
+  aspect-ratio: 1 / 1.32;
+  display: grid; place-items: center;
+  perspective: 1200px;
+}
+
+.monolith__halo {
+  position: absolute; inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--m1) 34%, transparent), transparent 72%);
+  filter: blur(28px);
+  animation: halo-breathe 8s var(--e-in-out) infinite;
+}
+@keyframes halo-breathe { 0%,100% { opacity: .75; scale: 1; } 50% { opacity: 1; scale: 1.07; } }
+
+.monolith__orbit {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.13);
+  transform-style: preserve-3d;
+}
+.monolith__orbit--a {
+  inset: 6%;
+  border-top-color: color-mix(in oklab, var(--m1) 70%, transparent);
+  border-right-color: color-mix(in oklab, var(--m1) 22%, transparent);
+  transform: rotateX(74deg) rotateZ(0deg);
+  animation: orbit-a 22s linear infinite;
+}
+.monolith__orbit--b {
+  inset: -2%;
+  border-bottom-color: color-mix(in oklab, var(--m2) 62%, transparent);
+  border-left-color: color-mix(in oklab, var(--m2) 18%, transparent);
+  transform: rotateX(68deg) rotateY(16deg);
+  animation: orbit-b 34s linear infinite reverse;
+}
+@keyframes orbit-a { to { transform: rotateX(74deg) rotateZ(360deg); } }
+@keyframes orbit-b { to { transform: rotateX(68deg) rotateY(16deg) rotateZ(360deg); } }
+
+.monolith__stage {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: monolith-float 11s var(--e-in-out) infinite;
+}
+@keyframes monolith-float {
+  0%, 100% { transform: translateY(-6px) rotateY(-13deg) rotateX(3deg); }
+  50%      { transform: translateY(10px) rotateY(13deg) rotateX(-2deg); }
+}
+
+.monolith__body {
+  position: relative;
+  width: clamp(112px, 21vw, 156px);
+  height: clamp(232px, 42vw, 320px);
+  border-radius: 999px;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(158deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 26%, rgba(255,255,255,.015) 52%, rgba(255,255,255,.08) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--m2) 14%, transparent), color-mix(in oklab, var(--m1) 11%, transparent));
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.55),
+    inset 0 -30px 50px -30px color-mix(in oklab, var(--m1) 95%, transparent),
+    0 40px 80px -34px rgba(0,0,0,.95),
+    0 0 70px -18px color-mix(in oklab, var(--m1) 45%, transparent);
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  overflow: hidden;
+}
+
+.monolith__gloss {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(112deg, transparent 32%, rgba(255,255,255,.34) 46%, rgba(255,255,255,.03) 54%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: gloss-sweep 9s var(--e-in-out) infinite;
+}
+@keyframes gloss-sweep {
+  0%, 62%, 100% { transform: translateX(-120%); opacity: 0; }
+  70%           { opacity: .9; }
+  86%           { transform: translateX(120%); opacity: 0; }
+}
+
+.monolith__seam {
+  position: absolute; left: 50%; top: 13%; bottom: 13%; width: 2px;
+  translate: -50% 0; border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--m3) 18%, #fff 50%, var(--m3) 82%, transparent);
+  box-shadow: 0 0 18px 3px color-mix(in oklab, var(--m1) 80%, transparent);
+  animation: seam-pulse 5s var(--e-in-out) infinite;
+}
+@keyframes seam-pulse { 0%,100% { opacity: .8; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.5); } }
+
+.monolith__core {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 58%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--m3) 22%, color-mix(in oklab, var(--m1) 70%, transparent) 46%, transparent 72%);
+  filter: blur(6px);
+  animation: core-breathe 5s var(--e-in-out) infinite;
+}
+@keyframes core-breathe { 0%,100% { opacity: .55; scale: .92; } 50% { opacity: .95; scale: 1.06; } }
+
+.monolith__ring { position: absolute; left: -5%; right: -5%; height: 13px; }
+.monolith__ring--t { top: 15%; }
+.monolith__ring--b { bottom: 15%; }
+
+.monolith__glyph {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 54%; opacity: .55;
+}
+.mg { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; opacity: .85; }
+.mg-faint { opacity: .25; stroke-dasharray: 3 5; animation: glyph-spin 40s linear infinite; transform-origin: center; }
+@keyframes glyph-spin { to { rotate: 360deg; } }
+
+.monolith__floor {
+  position: absolute; bottom: 2%; left: 50%; translate: -50% 0;
+  width: 62%; height: 34px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--m1) 46%, transparent), transparent 78%);
+  filter: blur(10px);
+  animation: floor-breathe 11s var(--e-in-out) infinite;
+}
+@keyframes floor-breathe { 0%,100% { opacity: .5; scale: 1 1; } 50% { opacity: .8; scale: 1.1 1; } }
+
+/* ══════════════════ 2 · VAULT CAPSULE CARD ══════════════════ */
+
+.capsule {
+  --rx: 0deg; --ry: 0deg; --lift: 0px;
+  position: relative;
+  display: grid; grid-template-rows: auto auto; gap: 18px;
+  padding: 26px 22px 22px;
+  border-radius: var(--r-xl);
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)), rgba(9,12,22,.5);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%);
+  perspective: 900px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 420ms var(--e-out), border-color var(--d-mid) linear, box-shadow 420ms var(--e-out), background var(--d-mid) linear;
+  animation: card-arrive 620ms var(--e-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes card-arrive { from { opacity: 0; translate: 0 22px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+.capsule::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(340px 240px at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--m1) 15%, transparent), transparent 70%);
+  opacity: 0; transition: opacity var(--d-mid) var(--e-out);
+}
+.capsule:hover, .capsule:focus-visible {
+  transform: translateY(-6px);
+  border-color: color-mix(in oklab, var(--m1) 34%, var(--line-2));
+  box-shadow: var(--shadow-3), 0 30px 70px -34px color-mix(in oklab, var(--m1) 70%, transparent);
+}
+.capsule:hover::after, .capsule:focus-visible::after { opacity: 1; }
+.capsule:active { transform: translateY(-2px) scale(.99); }
+
+.capsule__stage {
+  position: relative;
+  display: grid; place-items: center;
+  height: 178px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 380ms var(--e-out);
+}
+
+.capsule__glow {
+  position: absolute; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--m1) 40%, transparent), transparent 72%);
+  filter: blur(18px);
+  transition: opacity var(--d-slow) var(--e-out), scale var(--d-slow) var(--e-out);
+  opacity: .55;
+}
+.capsule:hover .capsule__glow { opacity: .95; scale: 1.14; }
+
+.capsule__body {
+  position: relative;
+  width: 92px; height: 150px;
+  border-radius: 999px;
+  transform: translateZ(34px);
+  background:
+    linear-gradient(158deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.045) 28%, rgba(255,255,255,.012) 54%, rgba(255,255,255,.07) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--m2) 13%, transparent), color-mix(in oklab, var(--m1) 10%, transparent));
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.45),
+    inset 0 -20px 34px -22px color-mix(in oklab, var(--m1) 95%, transparent),
+    0 22px 40px -22px rgba(0,0,0,.95);
+  overflow: hidden;
+}
+
+.capsule__gloss {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,.28) 47%, transparent 62%);
+  mix-blend-mode: screen; opacity: 0;
+  transition: opacity var(--d-mid) linear, translate 900ms var(--e-out);
+  translate: -60% 0;
+}
+.capsule:hover .capsule__gloss { opacity: 1; translate: 60% 0; }
+
+.capsule__seam {
+  position: absolute; left: 50%; top: 16%; bottom: 16%; width: 2px;
+  translate: -50% 0; border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--m3) 20%, #fff 50%, var(--m3) 80%, transparent);
+  opacity: .5;
+  transition: opacity var(--d-slow) var(--e-out), box-shadow var(--d-slow) var(--e-out);
+}
+.capsule__core {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 62%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--m3) 28%, transparent 68%);
+  filter: blur(7px); opacity: .28;
+  transition: opacity var(--d-slow) var(--e-out);
+}
+.capsule__ring {
+  position: absolute; left: -6%; right: -6%; height: 9px;
+  transition: transform 700ms var(--e-spring), opacity var(--d-slow) linear;
+}
+.capsule__ring--t { top: 18%; }
+.capsule__ring--b { bottom: 18%; }
+
+.capsule__sigil { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 60%; opacity: .42; }
+.capsule__sigil path, .capsule__sigil circle, .capsule__sigil line {
+  fill: none; stroke: #fff; stroke-width: 1.2; stroke-linecap: round;
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--m3) 80%, transparent));
+}
+
+.capsule__badge {
+  position: absolute; right: -6px; bottom: 8px;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(8,10,18,.9); border: 1px solid var(--line-2);
+  color: var(--t3); backdrop-filter: blur(8px);
+  transition: color var(--d-mid) linear, border-color var(--d-mid) linear, background var(--d-mid) linear;
+}
+.capsule__badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.capsule__floor {
+  position: absolute; bottom: 6px; width: 96px; height: 22px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--m1) 42%, transparent), transparent 76%);
+  filter: blur(7px); opacity: .6;
+}
+
+/* ── ready state ── */
+.capsule[data-state="ready"] .capsule__seam { opacity: 1; box-shadow: 0 0 20px 4px color-mix(in oklab, var(--m1) 85%, transparent); }
+.capsule[data-state="ready"] .capsule__core { opacity: .85; animation: core-breathe 3.4s var(--e-in-out) infinite; }
+.capsule[data-state="ready"] .capsule__glow { opacity: .95; }
+.capsule[data-state="ready"] .capsule__ring--t { transform: translateY(-13px) scaleX(.9); opacity: .75; }
+.capsule[data-state="ready"] .capsule__ring--b { transform: translateY(13px) scaleX(.9); opacity: .75; }
+.capsule[data-state="ready"] .capsule__badge { color: #05060c; background: var(--m1); border-color: transparent; }
+.capsule[data-state="ready"] .capsule__sigil { opacity: .8; }
+.capsule[data-state="ready"] { border-color: color-mix(in oklab, var(--m1) 26%, var(--line)); }
+.capsule[data-state="ready"] .capsule__stage::before {
+  content: ""; position: absolute; width: 118px; height: 176px; border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--m1) 60%, transparent);
+  animation: ready-ping 2.6s var(--e-out) infinite;
+}
+@keyframes ready-ping { 0% { opacity: .55; scale: .86; } 70%, 100% { opacity: 0; scale: 1.24; } }
+
+/* ── opened state ── */
+.capsule[data-state="opened"] .capsule__ring--t { transform: translateY(-18px) rotate(6deg) scaleX(.82); opacity: .4; }
+.capsule[data-state="opened"] .capsule__ring--b { transform: translateY(18px) rotate(-6deg) scaleX(.82); opacity: .4; }
+.capsule[data-state="opened"] .capsule__seam { opacity: .95; box-shadow: 0 0 22px 5px color-mix(in oklab, var(--m1) 70%, transparent); }
+.capsule[data-state="opened"] .capsule__core { opacity: .6; }
+.capsule[data-state="opened"] .capsule__body { border-color: rgba(255,255,255,.3); }
+.capsule[data-state="opened"] .capsule__badge { color: var(--m1); border-color: color-mix(in oklab, var(--m1) 45%, transparent); }
+
+/* ── card meta ── */
+.capsule__meta { display: grid; gap: 7px; }
+.capsule__mood {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: var(--tr-mid);
+  color: var(--t3); font-weight: 500;
+}
+.capsule__mood i { width: 6px; height: 6px; border-radius: 50%; background: var(--m1); box-shadow: 0 0 8px var(--m1); }
+.capsule__title {
+  font-family: var(--font-display); font-size: 1.22rem; font-weight: 400;
+  letter-spacing: -.012em; line-height: 1.25; color: var(--t1);
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.capsule__count {
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: .04em; color: var(--t2);
+  font-variant-numeric: tabular-nums;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  min-height: 1.3em;
+}
+.capsule__count b { color: var(--t1); font-weight: 600; }
+.capsule__count small { color: var(--t4); font-size: .9em; }
+.capsule[data-state="ready"] .capsule__count { color: var(--m1); }
+.capsule__track { height: 3px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.capsule__fill {
+  display: block; height: 100%; width: calc(var(--p, 0) * 100%);
+  border-radius: 99px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--m2) 80%, transparent), var(--m1));
+  box-shadow: 0 0 10px color-mix(in oklab, var(--m1) 70%, transparent);
+  transition: width 900ms var(--e-out);
+}
+.capsule__date { font-size: var(--fs-2xs); color: var(--t4); letter-spacing: .03em; }
+
+/* the moment a capsule crosses its unlock time */
+.capsule.just-unlocked { animation: unlock-bloom 1.5s var(--e-out) both; }
+@keyframes unlock-bloom {
+  0%   { box-shadow: var(--shadow-2), 0 0 0 0 color-mix(in oklab, var(--m1) 70%, transparent); }
+  35%  { box-shadow: var(--shadow-3), 0 0 0 14px color-mix(in oklab, var(--m1) 0%, transparent), 0 0 90px -10px var(--m1); }
+  100% { box-shadow: var(--shadow-2), 0 0 0 0 transparent; }
+}
+
+/* ══════════════════ 3 · FORGE (seal sequence) ══════════════════ */
+
+.stage { position: fixed; inset: 0; z-index: var(--z-stage); display: grid; place-items: center; }
+.stage__scrim {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 100% at 50% 50%, rgba(4,5,10,.8), rgba(2,3,7,.97));
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  animation: fade-in 420ms var(--e-out) both;
+}
+.stage__inner { position: relative; display: grid; place-items: center; gap: 0; width: min(420px, 84vw); }
+.stage__skip { position: absolute; bottom: calc(34px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; }
+
+.stage__caption {
+  position: absolute; bottom: -74px; left: 50%; translate: -50% 0;
+  white-space: nowrap;
+  font-size: var(--fs-xs); letter-spacing: var(--tr-mid); text-transform: uppercase;
+  color: var(--t3);
+  transition: opacity 400ms var(--e-out);
+}
+
+/* stage 1 — text lines collapsing */
+.lines { position: absolute; display: grid; gap: 11px; width: 100%; justify-items: center; }
+.lines i {
+  display: block; height: 3px; border-radius: 3px;
+  width: var(--w, 70%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--m3) 90%, transparent), transparent);
+  opacity: 0;
+  animation: line-appear 340ms var(--e-out) forwards, line-collapse 620ms var(--e-in-out) forwards;
+  animation-delay: calc(var(--n) * 46ms), calc(560ms + var(--n) * 40ms);
+}
+@keyframes line-appear   { from { opacity: 0; transform: translateY(6px) scaleX(.4); } to { opacity: .95; transform: none; } }
+@keyframes line-collapse { to { opacity: 0; transform: translateY(calc(var(--dy) * -1px)) scaleX(.02); filter: blur(2px); } }
+
+/* stage 2+ — the object being forged */
+.forge {
+  position: relative;
+  width: 128px; height: 208px;
+  display: grid; place-items: center;
+  opacity: 0;
+}
+.forge.is-live { opacity: 1; }
+
+.forge__filament {
+  position: absolute; width: 3px; height: 0; border-radius: 3px;
+  background: linear-gradient(180deg, transparent, #fff, var(--m3), #fff, transparent);
+  box-shadow: 0 0 30px 8px color-mix(in oklab, var(--m1) 90%, transparent);
+  opacity: 0;
+}
+.forge.s-filament .forge__filament { animation: filament 700ms var(--e-out) forwards; }
+@keyframes filament {
+  0%   { height: 4px; width: 180px; opacity: 0; border-radius: 99px; }
+  35%  { height: 4px; width: 180px; opacity: 1; }
+  100% { height: 168px; width: 3px; opacity: 1; }
+}
+
+.forge__shell {
+  position: absolute; width: 112px; height: 186px; border-radius: 999px;
+  background:
+    linear-gradient(158deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.05) 28%, rgba(255,255,255,.015) 55%, rgba(255,255,255,.09) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--m2) 15%, transparent), color-mix(in oklab, var(--m1) 12%, transparent));
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.6), 0 30px 70px -30px rgba(0,0,0,.95),
+              0 0 80px -20px color-mix(in oklab, var(--m1) 70%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; scale: 1 0;
+}
+.forge.s-shell .forge__shell { animation: shell-grow 780ms var(--e-spring) forwards; }
+@keyframes shell-grow {
+  0%   { opacity: 0; scale: .5 0; }
+  55%  { opacity: 1; scale: 1.06 1.04; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+.forge__sweep {
+  position: absolute; width: 112px; height: 186px; border-radius: 999px; overflow: hidden; opacity: 0;
+  background: linear-gradient(112deg, transparent 36%, rgba(255,255,255,.5) 48%, transparent 60%);
+  mix-blend-mode: screen;
+}
+.forge.s-shell .forge__sweep { animation: sweep 900ms 260ms var(--e-out) forwards; }
+@keyframes sweep { 0% { opacity: 0; translate: -110% 0; } 40% { opacity: 1; } 100% { opacity: 0; translate: 110% 0; } }
+
+.forge__ring { position: absolute; width: 126px; height: 12px; opacity: 0; }
+.forge.s-rings .forge__ring--t { animation: ring-lock-t 620ms var(--e-spring) forwards; }
+.forge.s-rings .forge__ring--b { animation: ring-lock-b 620ms 90ms var(--e-spring) forwards; }
+@keyframes ring-lock-t {
+  0%   { opacity: 0; transform: translateY(-150px) scaleX(1.5) rotate(-8deg); }
+  100% { opacity: 1; transform: translateY(-58px) scaleX(1) rotate(0); }
+}
+@keyframes ring-lock-b {
+  0%   { opacity: 0; transform: translateY(150px) scaleX(1.5) rotate(8deg); }
+  100% { opacity: 1; transform: translateY(58px) scaleX(1) rotate(0); }
+}
+
+.forge__shock {
+  position: absolute; width: 120px; height: 200px; border-radius: 999px;
+  border: 1.5px solid color-mix(in oklab, var(--m3) 90%, transparent);
+  opacity: 0; pointer-events: none;
+}
+.forge.s-rings .forge__shock   { animation: shock 900ms 420ms var(--e-out) forwards; }
+.forge.s-rings .forge__shock--2 { animation: shock 900ms 560ms var(--e-out) forwards; }
+@keyframes shock { 0% { opacity: .9; scale: .8; } 100% { opacity: 0; scale: 2.3; filter: blur(3px); } }
+
+.forge__sigil { position: absolute; width: 74px; opacity: 0; }
+.forge__sigil path, .forge__sigil circle, .forge__sigil line {
+  fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--m3));
+}
+.forge.s-stamp .forge__sigil { animation: stamp 620ms var(--e-out) forwards; }
+@keyframes stamp {
+  0%   { opacity: 0; scale: 2.6; filter: blur(9px); }
+  60%  { opacity: 1; scale: .94; filter: blur(0); }
+  100% { opacity: .85; scale: 1; }
+}
+
+.forge__burst { position: absolute; inset: 0; pointer-events: none; }
+.forge__burst i {
+  position: absolute; left: 50%; top: 50%;
+  width: 3px; height: 3px; border-radius: 50%;
+  background: var(--m3);
+  box-shadow: 0 0 8px 2px color-mix(in oklab, var(--m1) 90%, transparent);
+  opacity: 0;
+}
+.forge.s-rings .forge__burst i { animation: burst 1100ms 380ms var(--e-out) forwards; }
+@keyframes burst {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(.2); }
+}
+
+/* stage final — the capsule departs */
+.forge.s-depart { animation: depart 720ms var(--e-in-out) forwards; }
+@keyframes depart {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; filter: blur(0); }
+  30%  { transform: translate(0,26px) scale(1.06); }
+  100% { transform: translate(0, -46vh) scale(.12); opacity: 0; filter: blur(3px); }
+}
+
+/* ══════════════════ 4 · REVEAL (open sequence) ══════════════════ */
+
+.reveal-seq { display: grid; place-items: center; min-height: 360px; padding: 24px 0 12px; }
+.reveal-seq.is-done { display: none; }
+
+.reveal-seq__capsule { position: relative; width: 168px; height: 272px; display: grid; place-items: center; transform-style: preserve-3d; perspective: 900px; }
+
+.rc__glow {
+  position: absolute; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--m1) 55%, transparent), transparent 70%);
+  filter: blur(24px); opacity: .5;
+}
+.reveal-seq.s-open .rc__glow { animation: rc-glow 1400ms var(--e-out) forwards; }
+@keyframes rc-glow { 0% { opacity: .5; scale: 1; } 45% { opacity: 1; scale: 1.5; } 100% { opacity: .25; scale: 2.2; } }
+
+.rc__half {
+  position: absolute; top: 0; width: 72px; height: 272px;
+  background:
+    linear-gradient(158deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.055) 30%, rgba(255,255,255,.015) 58%, rgba(255,255,255,.09) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--m2) 18%, transparent), color-mix(in oklab, var(--m1) 14%, transparent));
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.5), 0 30px 60px -34px rgba(0,0,0,.95);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.rc__half--l { left: 12px; border-radius: 999px 0 0 999px; border-right: 0; transform-origin: right center; }
+.rc__half--r { right: 12px; border-radius: 0 999px 999px 0; border-left: 0; transform-origin: left center; }
+.reveal-seq.s-open .rc__half--l { animation: half-l 1000ms 620ms var(--e-in-out) forwards; }
+.reveal-seq.s-open .rc__half--r { animation: half-r 1000ms 620ms var(--e-in-out) forwards; }
+@keyframes half-l { to { transform: translateX(-116px) rotateY(-58deg); opacity: 0; filter: blur(4px); } }
+@keyframes half-r { to { transform: translateX(116px) rotateY(58deg); opacity: 0; filter: blur(4px); } }
+
+.rc__seam {
+  position: absolute; width: 3px; height: 214px; border-radius: 3px;
+  background: linear-gradient(180deg, transparent, var(--m3) 15%, #fff 50%, var(--m3) 85%, transparent);
+  box-shadow: 0 0 18px 3px color-mix(in oklab, var(--m1) 80%, transparent);
+  opacity: .6;
+}
+.reveal-seq.s-open .rc__seam { animation: rc-seam 1200ms var(--e-out) forwards; }
+@keyframes rc-seam {
+  0%   { opacity: .6; width: 3px; }
+  40%  { opacity: 1; width: 8px; filter: brightness(2.4); }
+  100% { opacity: 0; width: 90px; filter: blur(14px) brightness(3); }
+}
+
+.rc__ring { position: absolute; width: 168px; height: 13px; }
+.rc__ring--t { transform: translateY(-82px); }
+.rc__ring--b { transform: translateY(82px); }
+.reveal-seq.s-open .rc__ring--t { animation: rc-ring-t 900ms 180ms var(--e-in-out) forwards; }
+.reveal-seq.s-open .rc__ring--b { animation: rc-ring-b 900ms 180ms var(--e-in-out) forwards; }
+@keyframes rc-ring-t { 0% { transform: translateY(-82px) rotate(0); } 45% { transform: translateY(-96px) rotate(-14deg) scaleX(1.1); } 100% { transform: translateY(-230px) rotate(-30deg) scaleX(.5); opacity: 0; } }
+@keyframes rc-ring-b { 0% { transform: translateY(82px) rotate(0); }  45% { transform: translateY(96px) rotate(14deg) scaleX(1.1); }  100% { transform: translateY(230px) rotate(30deg) scaleX(.5); opacity: 0; } }
+
+.rc__sigil { position: absolute; width: 92px; opacity: .7; }
+.rc__sigil path, .rc__sigil circle, .rc__sigil line { fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; filter: drop-shadow(0 0 5px var(--m3)); }
+.reveal-seq.s-open .rc__sigil { animation: rc-sigil 900ms var(--e-out) forwards; }
+@keyframes rc-sigil { 0% { opacity: .7; scale: 1; } 100% { opacity: 0; scale: 1.9; filter: blur(6px); } }
+
+.rc__flash {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; opacity: 0;
+}
+.reveal-seq.s-open .rc__flash { animation: rc-flash 900ms 700ms var(--e-out) forwards; }
+@keyframes rc-flash {
+  0%   { opacity: 0; scale: 1; filter: blur(0); }
+  22%  { opacity: 1; scale: 34; filter: blur(24px); }
+  100% { opacity: 0; scale: 60; filter: blur(50px); }
+}
